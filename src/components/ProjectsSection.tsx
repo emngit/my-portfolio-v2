@@ -4,24 +4,22 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { ExternalLink, GitFork, Zap } from 'lucide-react';
 
-const T = 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons';
-
 /* Map every tech tag to an icon URL (empty string = no icon) */
 const TECH_ICONS: Record<string, string> = {
-  'Vue.js 3':       `${T}/vue/default.svg`,
-  'FastAPI':        `${T}/fastapi/default.svg`,
-  'PostgreSQL':     `${T}/postgresql/default.svg`,
-  'Jira':           `${T}/jira/default.svg`,
-  'GitHub Copilot': `${T}/github/default.svg`,
-  'HTML5':          `${T}/html5/default.svg`,
-  'CSS3':           `${T}/css/default.svg`,
-  'C#':             `${T}/csharp/default.svg`,
-  'Unity':          `${T}/unity/default.svg`,
-  'CodeIgniter':    `${T}/codeigniter/default.svg`,
-  'PHP':            `${T}/php/default.svg`,
-  'AJAX':           `${T}/javascript/default.svg`,
-  'MySQL':          `${T}/mysql/default.svg`,
-  'Node.js':        `${T}/nodejs/default.svg`,
+  'Vue.js 3':       '/tech-icons/vue.svg',
+  'FastAPI':        '/tech-icons/fastapi.svg',
+  'PostgreSQL':     '/tech-icons/postgresql.svg',
+  'Jira':           '/tech-icons/jira.svg',
+  'GitHub Copilot': '/tech-icons/github.svg',
+  'HTML5':          '/tech-icons/html5.svg',
+  'CSS3':           '/tech-icons/css.svg',
+  'C#':             '/tech-icons/csharp.svg',
+  'Unity':          '/tech-icons/unity.svg',
+  'CodeIgniter':    '/tech-icons/codeigniter.svg',
+  'PHP':            '/tech-icons/php.svg',
+  'AJAX':           '/tech-icons/javascript.svg',
+  'MySQL':          '/tech-icons/mysql.svg',
+  'Node.js':        '/tech-icons/nodejs.svg',
 };
 
 interface Project {
@@ -187,7 +185,7 @@ export default function ProjectsSection() {
                     <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'var(--color-gray-500)', textTransform: 'uppercase' }}>Project</span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: p.statusColor }}>
-                        <span>●</span> {p.status}
+                        {p.status}
                       </div>
                     </div>
                     <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
