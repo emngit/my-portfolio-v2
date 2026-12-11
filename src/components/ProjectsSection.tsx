@@ -32,6 +32,7 @@ interface Project {
   statusColor: string;
   metric: string;
   bannerType?: 'kairos' | 'kada-tipon';
+  folder: 'yellow' | 'blue' | 'orange';
   githubUrl?: string;
   demoUrl?: string;
 }
@@ -44,7 +45,7 @@ const projects: Project[] = [
     status: 'ICA',
     statusColor: 'var(--color-purple-400)',
     metric: 'AI-powered',
-    bannerType: 'kairos',
+    bannerType: 'kairos', folder: 'yellow',
     githubUrl: 'https://github.com/emngit/Jira-Assistant',
     demoUrl: 'https://kairos-demo-xi.vercel.app/',
   },
@@ -55,7 +56,7 @@ const projects: Project[] = [
     status: 'Academic',
     statusColor: 'var(--color-green-400)',
     metric: 'EdTech Game',
-    bannerType: 'kada-tipon',
+    bannerType: 'kada-tipon', folder: 'blue',
     githubUrl: 'https://github.com/emngit/Kada-Tipon-Game',
   },
   {
@@ -64,10 +65,91 @@ const projects: Project[] = [
     tech: ['CodeIgniter', 'PHP', 'AJAX', 'MySQL', 'Node.js'],
     status: 'Capstone',
     statusColor: '#ecd60e',
-    metric: 'Full-stack',
+    metric: 'Full-stack', folder: 'orange',
     githubUrl: 'https://github.com/emngit/Capstone-Project-Sew-It',
   },
 ];
+
+/* Logo banner (kairos / kada-tipon). `plate` = printed on the folder cover instead of inside the paper. */
+function Banner({ type, plate = false }: { type: NonNullable<Project['bannerType']>; plate?: boolean }) {
+  return (
+    <div
+      className={plate ? undefined : 'res-head'}
+      style={{
+        padding: '12px 20px',
+        minHeight: plate ? 130 : 80,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderBottom: plate ? undefined : '1px solid var(--color-border)',
+        margin: plate ? '12px 16px 0' : undefined,
+        flex: plate ? 1 : undefined,
+        position: 'relative',
+        overflow: 'hidden',
+        flexShrink: 0,
+      }}
+    >
+      {!plate && <div className="bg-grid" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />}
+      {type === 'kairos' ? (
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
+          {/* Main App: Kairos */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <Image
+              src="/Kairos.png"
+              alt="Kairos App"
+              width={60}
+              height={60}
+              style={{ height: 48, width: 'auto', objectFit: 'contain', filter: plate ? undefined : 'drop-shadow(0 4px 14px rgba(59, 130, 246, 0.55))' }}
+            />
+            <span style={{ fontSize: 20, fontWeight: 900, letterSpacing: '.07em', color: plate ? 'var(--px-ink)' : '#ffffff' }}>KAIROS</span>
+          </div>
+
+          {/* Sub-system divider */}
+          <span style={{ color: plate ? 'rgba(74,47,0,0.5)' : 'rgba(255,255,255,0.4)', fontSize: 16 }}>•</span>
+
+          {/* Nested Module: Resolve360 */}
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '6px 14px',
+              borderRadius: 999,
+              background: 'rgba(255, 107, 0, 0.15)',
+              border: '1px solid rgba(255, 107, 0, 0.4)',
+            }}
+            title="Resolve360 module within Kairos"
+          >
+            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: plate ? '#a8470a' : '#ff9040' }}>Module</span>
+            <Image
+              src={plate ? '/Resolve360-Logo-White-Transparent.png' : '/Resolve360-Logo-Black-Transparent.png'}
+              alt="Resolve360"
+              width={160}
+              height={28}
+              style={{ maxHeight: 26, width: 'auto', objectFit: 'contain' }}
+            />
+          </div>
+        </div>
+      ) : (
+        <Image
+          src="/kada-tipon-logo.png"
+          alt="Kada Tipon Game"
+          width={320}
+          height={44}
+          style={{
+            position: 'relative',
+            maxHeight: 44,
+            width: 'auto',
+            maxWidth: '90%',
+            objectFit: 'contain',
+            imageRendering: 'pixelated',
+            filter: plate ? undefined : 'drop-shadow(0 3px 12px rgba(234, 179, 8, 0.35))',
+          }}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function ProjectsSection() {
   return (
@@ -81,7 +163,7 @@ export default function ProjectsSection() {
           </h2>
         </motion.div>
 
-        <div className="rg-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'var(--color-border)' }}>
+        <div className="rg-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 32 }}>
           {projects.map((p, i) => (
             <motion.div
               key={p.name}
@@ -89,181 +171,112 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.07 }}
-              className="card-hover"
-              style={{ background: 'var(--color-surface-raised)', display: 'flex', flexDirection: 'column', cursor: 'default' }}
+              className={`pxf pxf--${p.folder}`}
             >
-              {/* Top logo banner */}
-              {p.bannerType === 'kairos' && (
-                <div
-                  className="res-head"
-                  style={{
-                    padding: '20px 24px',
-                    minHeight: 108,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderBottom: '1px solid var(--color-border)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div className="bg-grid" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />
-                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
-                    {/* Main App: Kairos */}
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      <Image
-                        src="/Kairos.png"
-                        alt="Kairos App"
-                        width={60}
-                        height={60}
-                        style={{
-                          height: 48,
-                          width: 'auto',
-                          objectFit: 'contain',
-                          filter: 'drop-shadow(0 4px 14px rgba(59, 130, 246, 0.55))',
-                        }}
-                      />
-                      <span style={{ fontSize: 20, fontWeight: 900, letterSpacing: '.07em', color: '#ffffff' }}>
-                        KAIROS
-                      </span>
+              {/* Back of the folder (panel + tab) */}
+              <div className="px-box pxf-back" />
+
+              {/* Project card = the paper inside the folder */}
+              <div className="px-box pxf-paper">
+                <div className="pxf-paper-in">
+                  {p.bannerType && <Banner type={p.bannerType} />}
+
+                  {/* Card header */}
+                  <div style={{ padding: '12px 20px 10px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-surface)', position: 'relative', overflow: 'hidden', flexShrink: 0 }}>
+                    <div className="bg-grid" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />
+                    <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'var(--color-gray-500)', textTransform: 'uppercase' }}>Project</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: p.statusColor }}>
+                        <span>●</span> {p.status}
+                      </div>
                     </div>
-
-                    {/* Sub-system divider */}
-                    <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 16 }}>•</span>
-
-                    {/* Nested Module: Resolve360 */}
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        padding: '6px 14px',
-                        borderRadius: 999,
-                        background: 'rgba(255, 107, 0, 0.15)',
-                        border: '1px solid rgba(255, 107, 0, 0.4)',
-                      }}
-                      title="Resolve360 module within Kairos"
-                    >
-                      <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: '#ff9040' }}>
-                        Module
-                      </span>
-                      <Image
-                        src="/Resolve360-Logo-Black-Transparent.png"
-                        alt="Resolve360"
-                        width={160}
-                        height={28}
-                        style={{ maxHeight: 26, width: 'auto', objectFit: 'contain' }}
-                      />
+                    <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Zap size={14} color="var(--color-purple-400)" />
+                      <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-purple-300)' }}>{p.metric}</span>
                     </div>
                   </div>
-                </div>
-              )}
 
-              {p.bannerType === 'kada-tipon' && (
-                <div
-                  className="res-head"
-                  style={{
-                    padding: '20px 24px',
-                    minHeight: 108,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderBottom: '1px solid var(--color-border)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div className="bg-grid" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />
-                  <Image
-                    src="/kada-tipon-logo.png"
-                    alt="Kada Tipon Game"
-                    width={320}
-                    height={44}
-                    style={{
-                      position: 'relative',
-                      maxHeight: 44,
-                      width: 'auto',
-                      maxWidth: '90%',
-                      objectFit: 'contain',
-                      imageRendering: 'pixelated',
-                      filter: 'drop-shadow(0 3px 12px rgba(234, 179, 8, 0.35))',
-                    }}
-                  />
-                </div>
-              )}
+                  {/* Card body */}
+                  <div style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+                    <h3 className="text-body-sm-new" style={{ color: 'var(--color-text-primary)', fontWeight: 600, marginBottom: 8 }}>{p.name}</h3>
+                    <p style={{ fontSize: 13, color: 'var(--color-text-faint)', lineHeight: 1.6, marginBottom: 14, flex: 1 }}>{p.description}</p>
 
-              {/* Card header */}
-              <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-surface)', position: 'relative', overflow: 'hidden' }}>
-                {/* Background grid */}
-                <div className="bg-grid" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />
-                <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'var(--color-gray-500)', textTransform: 'uppercase' }}>Project</span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: p.statusColor }}>
-                    <span>●</span> {p.status}
+                    {/* Tech tags */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+                      {p.tech.map(t => {
+                        const iconUrl = TECH_ICONS[t];
+                        return (
+                          <span key={t} className="badge-purple" style={{ fontSize: 11, padding: '3px 8px' }}>
+                            {iconUrl && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={iconUrl} alt={t} width={12} height={12} style={{ objectFit: 'contain', flexShrink: 0 }} />
+                            )}
+                            {t}
+                          </span>
+                        );
+                      })}
+                    </div>
+
+                    {/* Actions */}
+                    <div style={{ display: 'flex', gap: 20, paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
+                      {p.demoUrl ? (
+                        <a
+                          href={p.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', textDecoration: 'none', transition: 'color .2s' }}
+                          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-purple-400)')}
+                          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-gray-400)')}
+                        >
+                          <ExternalLink size={12} /> Live Demo
+                        </a>
+                      ) : (
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-600)', cursor: 'default' }}>
+                          <ExternalLink size={12} /> Live Demo
+                        </span>
+                      )}
+
+                      {p.githubUrl ? (
+                        <a
+                          href={p.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', textDecoration: 'none', marginLeft: 'auto', transition: 'color .2s' }}
+                          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-purple-400)')}
+                          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-gray-400)')}
+                        >
+                          <GitFork size={12} /> GitHub
+                        </a>
+                      ) : (
+                        <button style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto' }}>
+                          <GitFork size={12} /> GitHub
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Zap size={14} color="var(--color-purple-400)" />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-purple-300)' }}>{p.metric}</span>
                 </div>
               </div>
 
-              {/* Card body */}
-              <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <h3 className="text-body-sm-new" style={{ color: 'var(--color-text-primary)', fontWeight: 600, marginBottom: 10 }}>{p.name}</h3>
-                <p style={{ fontSize: 13, color: 'var(--color-text-faint)', lineHeight: 1.6, marginBottom: 16, flex: 1 }}>{p.description}</p>
-
-                {/* Tech tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
-                  {p.tech.map(t => {
-                    const iconUrl = TECH_ICONS[t];
-                    return (
-                      <span key={t} className="badge-purple" style={{ fontSize: 11, padding: '3px 8px' }}>
-                        {iconUrl && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={iconUrl} alt={t} width={12} height={12} style={{ objectFit: 'contain', flexShrink: 0 }} />
-                        )}
-                        {t}
+              {/* Front flap — the cover; swings open on hover */}
+              <div className="px-box pxf-flap">
+                <div className="pxf-flap-in">
+                  {p.bannerType ? (
+                    <Banner type={p.bannerType} plate />
+                  ) : (
+                    <div
+                      style={{ margin: '12px 16px 0', flex: 1, minHeight: 130, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', flexShrink: 0 }}
+                    >
+                      <span className="pxf-mono" style={{ position: 'relative', fontSize: 22, fontWeight: 800, color: 'var(--px-ink)' }}>
+                        {p.name.split(' – ')[0]}
                       </span>
-                    );
-                  })}
-                </div>
+                    </div>
+                  )}
 
-                {/* Actions */}
-                <div style={{ display: 'flex', gap: 20, paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
-                  {p.demoUrl ? (
-                    <a
-                      href={p.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', textDecoration: 'none', transition: 'color .2s' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-purple-400)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-gray-400)')}
-                    >
-                      <ExternalLink size={12} /> Live Demo
-                    </a>
-                  ) : (
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-600)', cursor: 'default' }}>
-                      <ExternalLink size={12} /> Live Demo
+                  <div style={{ padding: '12px 20px 16px', display: 'flex', flexDirection: 'column', color: 'var(--px-ink)' }}>
+                    <span className="pxf-mono pxf-hint" style={{ fontSize: 11, opacity: 0.75 }}>
+                      ▶ Hover to open
                     </span>
-                  )}
-
-                  {p.githubUrl ? (
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', textDecoration: 'none', marginLeft: 'auto', transition: 'color .2s' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-purple-400)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-gray-400)')}
-                    >
-                      <GitFork size={12} /> GitHub
-                    </a>
-                  ) : (
-                    <button style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-gray-400)', background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto' }}>
-                      <GitFork size={12} /> GitHub
-                    </button>
-                  )}
+                  </div>
                 </div>
               </div>
             </motion.div>
