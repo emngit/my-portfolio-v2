@@ -50,11 +50,6 @@ export default function Footer() {
             <p style={{ fontSize: 13, color: 'var(--color-text-faint)', lineHeight: 1.7, maxWidth: 320 }}>
               Application Developer building enterprise-grade products that scale. Open to exciting opportunities worldwide.
             </p>
-            {/* Availability chip */}
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, marginTop: 16, fontSize: 12, color: 'var(--color-green-400)', background: 'rgba(0,219,124,0.07)', border: '1px solid rgba(0,219,124,0.18)', padding: '4px 12px' }}>
-              <span className="animate-pulse-green" style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-green-400)', display: 'inline-block' }} />
-              Open to work
-            </div>
           </div>
 
           {/* Navigation */}
